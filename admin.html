@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Smowkly Admin Studio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/images/Smowkly_LOGO.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+  <script src="assets/js/config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="assets/js/firebase-client.js" defer></script>
+  <script src="assets/js/fallback-products.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <div class="container admin-header__inner">
+      <a class="logo logo--image" href="index.html">
+        <img class="logo__image" data-logo-image src="assets/images/Smowkly_LOGO.jpeg" alt="Smowkly logo" />
+        <span class="logo__text" data-brand-logo>SMOWKLY</span>
+        <span class="logo__tag">Admin Studio</span>
+      </a>
+      <div class="admin-header__actions">
+        <span class="admin-pill">No backend · CSV export</span>
+        <a class="btn btn--outline btn--sm" href="index.html">View website</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <div class="admin-intro">
+      <p class="eyebrow">Product manager</p>
+      <h1 class="section-title">Add a <em>product.</em></h1>
+      <p class="section-lead">Fill in every detail exactly as you want it to appear on the website. When Firebase is connected, saving a product publishes it to the live website for every visitor instantly — no CSV or Google Sheet needed.</p>
+    </div>
+
+    <div class="admin-layout">
+      <form class="admin-form" id="product-form" novalidate>
+        <section class="form-card">
+          <div class="form-card__head">
+            <span class="form-step">01</span>
+            <div><h2>Basic information</h2><p>Names, pricing and visibility.</p></div>
+          </div>
+          <div class="form-grid">
+            <label class="form-field"><span>Product ID *</span><input name="id" type="text" placeholder="SM-M01" required /></label>
+            <label class="form-field"><span>Product name *</span><input name="name" type="text" placeholder="Mens Corduroy Drawstring Shorts" required /></label>
+            <label class="form-field"><span>Gender *</span><select name="gender"><option value="men">Men</option><option value="women">Women</option></select></label>
+            <label class="form-field"><span>Category</span><input name="category" type="text" list="category-options" placeholder="Shorts" /><datalist id="category-options"><option value="T-shirt"></option><option value="Shirt"></option><option value="Shorts"></option><option value="Jeans"></option><option value="Trousers"></option><option value="Kurti"></option><option value="Dress"></option><option value="Co-ord Set"></option><option value="Pyjama Sets"></option></datalist></label>
+            <label class="form-field"><span>Price (₹) *</span><input name="price" type="number" min="1" step="1" placeholder="595" required /></label>
+            <label class="form-field"><span>MRP / old price (₹)</span><input name="old_price" type="number" min="0" step="1" placeholder="4999" /></label>
+            <label class="form-field"><span>Badge</span><select name="badge"><option value="">None</option><option value="New">New</option><option value="Best Seller">Best Seller</option></select></label>
+            <label class="form-field"><span>Show in New Arrivals</span><select name="featured"><option value="no">No</option><option value="yes">Yes</option></select></label>
+            <label class="form-field"><span>In stock</span><select name="in_stock"><option value="yes">Yes</option><option value="no">No</option></select></label>
+            <label class="form-field form-field--wide"><span>Amazon product link — this product's Buy Now destination</span><input name="amazon_link" type="text" placeholder="https://www.amazon.in/dp/XXXXXXXXXX" /><small class="form-hint">The Buy Now button for this product on the website opens this exact link. Leave blank to use the main store link. A link without https:// is fixed automatically.</small></label>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="form-card__head">
+            <span class="form-step">02</span>
+            <div><h2>Product images</h2><p>Paste direct image URLs or Google Drive share links. Four images max.</p></div>
+          </div>
+          <div class="form-grid">
+            <label class="form-field form-field--wide"><span>Image 1 — main photo</span><input name="image1" type="text" placeholder="https://.../product-front.jpg" /></label>
+            <label class="form-field form-field--wide"><span>Image 2 — hover photo</span><input name="image2" type="text" placeholder="https://.../product-angle.jpg" /></label>
+            <label class="form-field"><span>Image 3</span><input name="image3" type="text" placeholder="Optional" /></label>
+            <label class="form-field"><span>Image 4</span><input name="image4" type="text" placeholder="Optional" /></label>
+          </div>
+          <p class="form-help">Google Drive links work automatically — share the image as “Anyone with the link” and paste the normal view link. The site converts it to a direct image.</p>
+        </section>
+
+        <section class="form-card">
+          <div class="form-card__head">
+            <span class="form-step">03</span>
+            <div><h2>Product details</h2><p>Everything customers see in the detail view — Amazon-style information.</p></div>
+          </div>
+          <div class="form-grid">
+            <label class="form-field form-field--wide"><span>Description</span><textarea name="description" rows="3" placeholder="Tell the customer about the product..."></textarea></label>
+            <label class="form-field"><span>Fabric / material</span><input name="fabric" type="text" placeholder="100% Cotton" /></label>
+            <label class="form-field"><span>Fit</span><input name="fit" type="text" placeholder="Regular" /></label>
+            <label class="form-field"><span>Pattern</span><input name="pattern" type="text" placeholder="Solid" /></label>
+            <label class="form-field"><span>Sizes (comma separated)</span><input name="sizes" type="text" placeholder="S,M,L,XL" /></label>
+            <label class="form-field"><span>Colors (comma separated)</span><input name="colors" type="text" placeholder="Ivory,Olive,Black" /></label>
+            <label class="form-field form-field--wide"><span>Highlights (one per line)</span><textarea name="highlights" rows="3" placeholder="Soft breathable fabric&#10;Adjustable drawstring&#10;Everyday fit"></textarea></label>
+            <label class="form-field form-field--wide"><span>Wash care</span><textarea name="care" rows="2" placeholder="Machine wash cold. Do not bleach. Line dry."></textarea></label>
+            <label class="form-field"><span>Country of origin</span><input name="origin" type="text" placeholder="India" /></label>
+            <label class="form-field"><span>Manufacturer / brand</span><input name="manufacturer" type="text" placeholder="Smowkly" /></label>
+            <label class="form-field form-field--wide"><span>Net quantity</span><input name="net_quantity" type="text" placeholder="1 piece" /></label>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button class="btn btn--dark" type="submit" id="save-button">Save product</button>
+          <button class="btn btn--outline" type="button" id="reset-button">Clear form</button>
+          <button class="btn btn--outline" type="button" id="cancel-edit" hidden>Cancel edit</button>
+        </div>
+      </form>
+
+      <aside class="admin-side">
+        <section class="side-card">
+          <div class="side-card__head"><h2>Live preview</h2><span>Updates as you type</span></div>
+          <div class="preview-card">
+            <div class="preview-card__media"><img id="preview-image" alt="Product preview" /></div>
+            <div class="preview-card__body">
+              <span class="preview-card__category" id="preview-category"></span>
+              <h3 id="preview-name">Your product name</h3>
+              <div class="preview-card__price"><strong id="preview-price">₹0</strong><s id="preview-old-price"></s><em id="preview-discount"></em></div>
+              <div class="preview-card__badges" id="preview-badges"></div>
+              <ul class="preview-card__details" id="preview-details"></ul>
+              <span class="btn btn--dark btn--gold btn--block" style="pointer-events:none">Buy Now on Amazon</span>
+              <p class="preview-card__fine">You will be redirected to our official Amazon store.</p>
+            </div>
+          </div>
+          <div class="preview-thumbs" id="preview-thumbs"></div>
+        </section>
+
+        <section class="side-card">
+          <div class="side-card__head"><h2>Publish to the website</h2><span id="saved-count">0 saved</span></div>
+          <ol class="publish-steps">
+            <li>Connect Firebase once (see README).</li>
+            <li>Save or edit a product.</li>
+            <li>It appears on the website instantly for everyone.</li>
+            <li>Delete here to remove it from the website too.</li>
+          </ol>
+          <p class="form-help" id="cloud-status">Checking Firebase connection…</p>
+          <div class="side-actions">
+            <button class="btn btn--outline btn--block" type="button" id="download-csv">Download full CSV (backup)</button>
+            <button class="btn btn--outline btn--block" type="button" id="copy-csv">Copy full CSV</button>
+            <button class="btn btn--outline btn--block" type="button" id="copy-row">Copy current row</button>
+          </div>
+          <div class="side-actions side-actions--split">
+            <button class="btn btn--outline btn--sm" type="button" id="export-json">Backup JSON</button>
+            <label class="btn btn--outline btn--sm" for="import-json">Import JSON</label>
+            <input id="import-json" type="file" accept="application/json,.json" hidden />
+          </div>
+          <p class="form-help">CSV / JSON export is only a backup now. The live catalog is what is saved to Firebase.</p>
+        </section>
+
+        <section class="side-card">
+          <div class="side-card__head"><h2>Saved products</h2><span id="list-count">0 rows</span></div>
+          <div class="saved-list" id="saved-list"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
